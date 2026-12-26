@@ -50,7 +50,7 @@ check("1 COMPLETED + matching details -> Paid", r.state === "COMPLETED" && r.pai
 
 // ---- 2 PENDING ----
 r = G.evaluateCapture(b, order(b, "PENDING"), {});
-check("2 PENDING -> not Paid, tells buyer not to pay again", r.state === "PENDING" && r.paid === false && /do NOT pay again/i.test(r.message), r.state);
+check("2 PENDING -> not Paid, tells buyer not to pay again", r.state === "PENDING" && r.paid === false && /Please don’t pay again until we confirm it/i.test(r.message), r.state);
 
 // ---- 3 DECLINED ----
 r = G.evaluateCapture(b, order(b, "DECLINED"), {});
@@ -66,7 +66,7 @@ check("4b VOIDED capture -> CANCELLED, not Paid", r.state === "CANCELLED" && r.p
 
 // ---- 5 UNKNOWN ----
 r = G.evaluateCapture(b, order(b, undefined, { noCapture: true }), {});
-check("5a UNKNOWN: no capture in response -> not Paid", r.state === "UNKNOWN" && r.paid === false && /do NOT pay again/i.test(r.message), r.state);
+check("5a UNKNOWN: no capture in response -> not Paid", r.state === "UNKNOWN" && r.paid === false && /Please don’t pay again until we confirm it/i.test(r.message), r.state);
 r = G.evaluateCapture(b, null, {});
 check("5b UNKNOWN: empty response -> not Paid", r.state === "UNKNOWN" && r.paid === false, r.state);
 r = G.evaluateCapture(b, order(b, "WEIRD_STATUS"), {});

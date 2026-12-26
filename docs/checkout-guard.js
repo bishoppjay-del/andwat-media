@@ -15,7 +15,7 @@
 
   var CURRENCY = "AUD";
   var CONTACT = "andwatco@outlook.com";
-  var DO_NOT_PAY_AGAIN = "If you are not sure whether this payment went through, do NOT pay again until it is confirmed. Email " + CONTACT + " with your order reference and we will check it for you.";
+  var DO_NOT_PAY_AGAIN = "We’re checking your payment. Please don’t pay again until we confirm it. Email " + CONTACT + " with your order reference.";
 
   function toCents(v) {
     if (v === null || v === undefined) return null;
