@@ -7,7 +7,7 @@
 <meta name="description" content="Fixed-price structural steel takeoff, steel cut list service and shop drawing checks for Australian fabricators and builders, from Brisbane QLD. Takeoffs from A$62, cut lists from A$46. Pay online with PayPal.">
 <link rel="canonical" href="https://tradieguides.com.au/steel-takeoff-service.html">
 <meta property="og:title" content="Steel takeoff, cut list and shop drawing check service (AU)">
-<meta property="og:description" content="Fixed-price structural steel takeoffs, cut lists nested to stock lengths, and shop drawing checks for Australian fabricators and builders. Checked by a qualified boilermaker. Pay online, send drawings, get Excel back.">
+<meta property="og:description" content="Steel takeoffs and cut lists for Australian fabrication shops. Send your drawings for a fixed-price quote before paying. Grouped cut lists from A$46, nesting from A$116, structural takeoffs from A$62. Brisbane | Cert III Engineering (2017).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tradieguides.com.au/steel-takeoff-service.html">
 <meta name="robots" content="index,follow">
@@ -22,9 +22,25 @@
 <nav><a href="index.html">All guides</a><a href="free-tools.html">Free tools</a><a href="steel-takeoff-service.html">Steel takeoff service</a></nav></div>
 </header>
 <main class="w">
-<h1>Steel takeoff Australia: fixed-price steel cut list service and shop drawing checks</h1>
+<section class="v151-hero" id="quote" style="border:2px solid #222;padding:1em;margin:1em 0 1.5em;border-radius:6px">
+<h1>Steel takeoffs and cut lists for Australian fabrication shops</h1>
+<p class="lead">Send your drawings for a fixed-price quote before paying. Get a clearly scoped Excel material schedule or cut list with drawing references and assumptions. Grouped cut lists from A$46, nesting from A$116 and structural takeoffs from A$62, subject to scope.</p>
+<p><a class="btn" href="mailto:andwatco@outlook.com?subject=Fixed-price%20quote%20request%20-%20steel%20takeoff%20or%20cut%20list&amp;body=Scope%20(material%20schedule%2C%20grouped%20cut%20list%20or%20nested%20cut%20list)%3A%0ADeadline%3A%0ADrawing%20list%20or%20number%20of%20sheets%3A%0A"><b>Request a fixed-price quote</b></a></p>
+<p class="meta">Brisbane | Cert III Engineering (2017)</p>
+<p class="meta">To quote, send only: the scope you need, your deadline, and the minimum drawing information (drawing list or number of sheets, and revision). Please do not email full drawing sets until the scope and a confidential way to send them are confirmed.</p>
+</section>
+<div class="v151-example" style="border:1px solid #ccc;padding:1em;margin:0 0 1.5em;border-radius:6px">
+<p><b>Fictional example (made-up data, not a real job, not for construction):</b></p>
+<table class="pk"><thead><tr><th>Mark</th><th>Section</th><th>Qty</th><th>Length (mm)</th><th>Total (mm)</th></tr></thead><tbody>
+<tr><td>A1</td><td>Section A</td><td>4</td><td>1,250</td><td>5,000</td></tr>
+<tr><td>A2</td><td>Section A</td><td>3</td><td>800</td><td>2,400</td></tr>
+<tr><td colspan="4"><b>Total, Section A</b></td><td><b>7,400</b></td></tr>
+</tbody></table>
+<p>4 pieces at 1,250 mm and 3 at 800 mm total 7,400 mm. A grouped cut list totals quantities and lengths like this. A nesting plan also needs your stock lengths, saw kerf and end trim, because those decide how many stock bars to buy and what offcuts are left. A cut list isn't a nesting plan.</p>
+</div>
+<h2>Steel takeoff Australia: fixed-price steel cut list service and shop drawing checks</h2>
 <p class="meta">Andwat Co, Brisbane QLD · ABN 77 173 994 186 · Prices in AUD, no GST (not GST registered)</p>
-<p class="lead">Send your drawings, get back an Excel takeoff, a cut list nested to stock lengths, or a marked-up shop drawing check. Every job is checked by Jay Andrews, Certificate III in Engineering (Boilermaker/Fabricator), who has run a fab shop floor and sent wrong drawings back to the engineer for years.</p>
+<p class="lead">Send your drawings, get back an Excel takeoff, a grouped or nested cut list, or a marked-up shop drawing check. Andwat Co, Brisbane | Cert III Engineering (2017).</p>
 <p><a href="#buy"><b>Choose a package and pay securely with PayPal ↓</b></a> · Not sure which package? Email <a href="mailto:andwatco@outlook.com?subject=Steel%20takeoff%20scope%20question">andwatco@outlook.com</a> with a drawing list and you'll get a scope answer before you pay.</p>
 <h2>How it works</h2>
 <ol>
@@ -69,12 +85,15 @@
 <option value="check-standard|139|Steel shop drawing check - Standard">Steel shop drawing check - Standard (A$139)</option>
 <option value="check-premium|310|Steel shop drawing check - Premium">Steel shop drawing check - Premium (A$310)</option>
 </select>
+<p class="meta" id="order-ref-line">Order reference: <b id="order-ref">created when you click PayPal</b></p>
 <div id="pp-buttons"></div>
+<div id="pay-status" role="status" aria-live="polite" style="display:none;border:2px solid #a66a00;background:#fff8e8;padding:1em;border-radius:6px;margin-top:1em"></div>
 <p class="meta">Payment goes to Andwat Co through PayPal. After paying you'll see your transaction ID and where to send drawings.</p>
 </div>
-<div id="paid"><h2>Paid. Thank you.</h2><p>PayPal transaction ID: <b id="txid"></b></p><p>Now email your drawings to <a id="mailbtn" href="mailto:andwatco@outlook.com">andwatco@outlook.com</a> with that ID, your stock lengths (default 6 m / 12 m) and your deadline. The scope check comes back within 1 business day.</p></div>
+<div id="paid"><h2>Payment confirmed. Thank you.</h2><p>Package: <b id="paid-pkg"></b><br>Order reference: <b id="paid-ref"></b><br>PayPal transaction ID: <b id="txid"></b></p>
+<div id="file-receipt" style="border-top:1px solid #2a7a2a;margin-top:.8em;padding-top:.8em"><p><b>Next step, separate from payment: send your drawings.</b> Email your drawings (PDF or DWG, or a Google Drive/Dropbox link) to <a id="mailbtn" href="mailto:andwatco@outlook.com">andwatco@outlook.com</a> with the transaction ID and order reference, your stock lengths (default 6 m / 12 m) and your deadline. Your files count as received only when we reply to confirm receipt. The scope check comes back within 1 business day of receiving your drawings.</p></div></div>
 <h2>Who checks your job</h2>
-<p>Every job is checked by Jay Andrews of Andwat Co, based in Brisbane, QLD. Jay holds a Certificate III in Engineering (Boilermaker/Fabricator/Welder) and qualified in 2017. He has been welding since he was 8 and worked site, structural, plate and machining jobs until December 2024. He mainly ran the shop floor and supervised, and when drawings were wrong he checked them in AutoCAD and sent them back to the engineer.</p>
+<p>Andwat Co is based in Brisbane, QLD. Jay Andrews holds a Certificate III in Engineering (Boilermaker/Fabricator/Welder), qualified in 2017. Brisbane | Cert III Engineering (2017). Takeoffs and cut lists are quantities for estimating and ordering, not engineering design, certification or sign-off.</p>
 <h2>Steel takeoff and cut list questions</h2>
 <h3>How much does a structural steel takeoff cost?</h3>
 <p>A fixed-price structural steel takeoff and material schedule is A$62 for Basic (up to 10 drawing sheets), A$147 for Standard (up to 25 sheets) and A$341 for Premium (up to 60 sheets). Prices are in AUD, with no GST.</p>
@@ -101,17 +120,9 @@
 </main>
 <footer><div class="w">Andwat Trade Guides by Andwat Co. General information only, not legal, tax, WHS or engineering advice. <br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="free-tools.html">Free tools</a> · <a href="steel-takeoff-service.html">Steel takeoff service</a></div></footer>
 <script src="https://www.paypal.com/sdk/js?client-id=BAAElSvbuZQVxBnj68Uvi2NR_mH4a2I0fbQ3msWycNuJz3LTqf0oVySEfCPjXzWpoJTMBrQHfxh5AEY6bA&currency=AUD&intent=capture&components=buttons"></script>
+<script src="checkout-guard.js"></script>
 <script>
-(function(){
-  function sel(){var v=document.getElementById('pkg').value.split('|');return {sku:v[0],price:v[1],name:v[2]};}
-  if(!window.paypal){document.getElementById('pp-buttons').innerHTML='<p>PayPal could not load. Email andwatco@outlook.com and you will get a PayPal invoice instead.</p>';return;}
-  paypal.Buttons({
-    style:{layout:'vertical',label:'pay'},
-    createOrder:function(data,actions){var p=sel();return actions.order.create({purchase_units:[{reference_id:p.sku,description:p.name.slice(0,120),custom_id:'tg-steel-'+p.sku,amount:{currency_code:'AUD',value:p.price}}],application_context:{shipping_preference:'NO_SHIPPING',brand_name:'Andwat Co'}});},
-    onApprove:function(data,actions){return actions.order.capture().then(function(o){var id=(o&&o.purchase_units&&o.purchase_units[0].payments&&o.purchase_units[0].payments.captures[0].id)||data.orderID;var p=sel();document.getElementById('txid').textContent=id;document.getElementById('mailbtn').href='mailto:andwatco@outlook.com?subject='+encodeURIComponent('Steel order '+id+' - '+p.name);document.getElementById('buy').style.display='none';document.getElementById('paid').style.display='block';document.getElementById('paid').scrollIntoView();});},
-    onError:function(){alert('Payment did not go through. Nothing was charged. Please try again or email andwatco@outlook.com for a PayPal invoice.');}
-  }).render('#pp-buttons');
-})();
+TGCheckout.mount({prefix:"TG-STEEL",mailLabel:"Steel order"});
 </script>
 </body>
 </html>

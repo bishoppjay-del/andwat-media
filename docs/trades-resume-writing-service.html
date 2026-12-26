@@ -49,10 +49,12 @@
 <option value="resume-cover|109|Trades resume + cover letter">Trades resume + cover letter (A$109)</option>
 <option value="resume-fifo|139|FIFO / mining resume pack">FIFO / mining resume pack (A$139)</option>
 </select>
+<p class="meta" id="order-ref-line">Order reference: <b id="order-ref">created when you click PayPal</b></p>
 <div id="pp-buttons"></div>
+<div id="pay-status" role="status" aria-live="polite" style="display:none;border:2px solid #a66a00;background:#fff8e8;padding:1em;border-radius:6px;margin-top:1em"></div>
 <p class="meta">Payment goes to Andwat Co through PayPal (PayPal balance or card). After paying you'll see your transaction ID and where to send your files.</p>
 </div>
-<div id="paid"><h2>Paid. Thank you.</h2><p>PayPal transaction ID: <b id="txid"></b></p><p>Now email your current resume (or a list of your jobs, tickets and experience) and the job ad or role you're targeting to <a id="mailbtn" href="mailto:andwatco@outlook.com">andwatco@outlook.com</a> with that ID. The scope check comes back within 1 business day.</p></div>
+<div id="paid"><h2>Payment confirmed. Thank you.</h2><p>Package: <b id="paid-pkg"></b><br>Order reference: <b id="paid-ref"></b></p><p>PayPal transaction ID: <b id="txid"></b></p><p>Now email your current resume (or a list of your jobs, tickets and experience) and the job ad or role you're targeting to <a id="mailbtn" href="mailto:andwatco@outlook.com">andwatco@outlook.com</a> with that ID. The scope check comes back within 1 business day.</p></div>
 <h2>Who does the work</h2>
 <p>Andwat Co is run by Jay Andrews, a qualified boilermaker/welder (Certificate III in Engineering) who worked site, structural, plate and machining jobs until December 2024, so trade tickets, processes and site roles are written in the language employers in the trade use. Drafts are prepared with writing tools and checked against the details you supply.</p>
 <h2>Trades resume questions</h2>
@@ -73,17 +75,9 @@
 </main>
 <footer><div class="w">Andwat Trade Guides by Andwat Co. General information only, not legal, tax, WHS or engineering advice. <br><a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="free-tools.html">Free tools</a> · <a href="services.html">Services</a></div></footer>
 <script src="https://www.paypal.com/sdk/js?client-id=BAAElSvbuZQVxBnj68Uvi2NR_mH4a2I0fbQ3msWycNuJz3LTqf0oVySEfCPjXzWpoJTMBrQHfxh5AEY6bA&currency=AUD&intent=capture&components=buttons"></script>
+<script src="checkout-guard.js"></script>
 <script>
-(function(){
-  function sel(){var v=document.getElementById('pkg').value.split('|');return {sku:v[0],price:v[1],name:v[2]};}
-  if(!window.paypal){document.getElementById('pp-buttons').innerHTML='<p>PayPal could not load. Email andwatco@outlook.com and you will get a PayPal invoice instead.</p>';return;}
-  paypal.Buttons({
-    style:{layout:'vertical',label:'pay'},
-    createOrder:function(data,actions){var p=sel();return actions.order.create({purchase_units:[{reference_id:p.sku,description:p.name.slice(0,120),custom_id:'tg-resume-'+p.sku,amount:{currency_code:'AUD',value:String(p.price)}}],application_context:{shipping_preference:'NO_SHIPPING',brand_name:'Andwat Co'}});},
-    onApprove:function(data,actions){return actions.order.capture().then(function(o){var id=(o&&o.purchase_units&&o.purchase_units[0].payments&&o.purchase_units[0].payments.captures[0].id)||data.orderID;var p=sel();document.getElementById('txid').textContent=id;document.getElementById('mailbtn').href='mailto:andwatco@outlook.com?subject='+encodeURIComponent('Resume order '+id+' - '+p.name);document.getElementById('buy').style.display='none';document.getElementById('paid').style.display='block';document.getElementById('paid').scrollIntoView();});},
-    onError:function(){alert('Payment did not go through. Nothing was charged. Please try again or email andwatco@outlook.com for a PayPal invoice.');}
-  }).render('#pp-buttons');
-})();
+TGCheckout.mount({prefix:"TG-RESUME",mailLabel:"Resume order"});
 </script>
 </body>
 </html>
